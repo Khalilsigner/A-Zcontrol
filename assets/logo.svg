@@ -1,0 +1,21 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Logo A-Z CONTROL">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b9ecf"/>
+      <stop offset="1" stop-color="#0b2c5d"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="100" cy="100" rx="92" ry="78" fill="url(#g1)"/>
+  <path d="M20 118 Q100 65 180 118 L180 165 L20 165 Z" fill="#f5f7fb" opacity="0.95"/>
+  <path d="M34 150 L76 112 L94 130 L116 98 L166 150 Z" fill="#0b2c5d"/>
+  <path d="M66 150 L94 122 L105 134 L120 112 L145 150 Z" fill="#ffffff"/>
+  <g stroke="#f5f7fb" stroke-width="4" stroke-linecap="round" opacity="0.8">
+    <line x1="100" y1="26" x2="100" y2="56"/>
+    <line x1="72" y1="30" x2="80" y2="58"/>
+    <line x1="128" y1="30" x2="120" y2="58"/>
+    <line x1="48" y1="42" x2="64" y2="64"/>
+    <line x1="152" y1="42" x2="136" y2="64"/>
+    <line x1="30" y1="60" x2="54" y2="74"/>
+    <line x1="170" y1="60" x2="146" y2="74"/>
+  </g>
+</svg>

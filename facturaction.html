@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Facturation - A-Z CONTROL</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <ul>
+        <li><a href="index.html">Tableau de Bord</a></li>
+        <li><a href="crm.html">CRM</a></li>
+        <li><a href="rh.html">Ressources Humaines</a></li>
+        <li><a href="facturation.html" class="active">Facturation</a></li>
+        <li><a href="stocks.html">Stocks</a></li>
+        <li><a href="projets.html">Projets</a></li>
+        <li><a href="tresorerie.html">Trésorerie</a></li>
+        <li><a href="rapport.html">Rapport</a></li>
+        <li><a href="boutique.html">Ma Boutique en Ligne</a></li>
+        <li><a href="guide.html">Guide d'utilisation</a></li>
+        <li><a href="logs.html">Logs de connexion</a></li>
+        <li><a href="database.html">Base de données</a></li>
+    </ul>
+</div>
+
+<div class="main">
+<div class="header">
+    <div class="logo-area">
+        <img src="assets/logo.svg" alt="Logo A-Z CONTROL" class="brand-logo">
+        <div class="logo-text">
+            <h1>A-Z CONTROL</h1>
+            <p>Plateforme de Gestion Intégrée</p>
+        </div>
+    </div>
+    <div class="menu-icon">☰</div>
+</div>
+
+<div class="content">
+<div style="display:flex; justify-content:space-between; align-items:center;">
+<div>
+<div class="page-title">Facturation</div>
+<div class="subtitle">Gestion et suivi des factures</div>
+</div>
+<button class="btn">+ Nouvelle Facture</button>
+</div>
+
+<div class="cards">
+<div class="card"><div class="card-info"><h3>Payées</h3><p>0 €</p></div><div class="icon-circle green">✔</div></div>
+<div class="card"><div class="card-info"><h3>En attente</h3><p>0 €</p></div><div class="icon-circle orange">⏳</div></div>
+<div class="card"><div class="card-info"><h3>En retard</h3><p>0 €</p></div><div class="icon-circle red">⚠</div></div>
+<div class="card"><div class="card-info"><h3>Total factures</h3><p>0</p></div><div class="icon-circle blue">📄</div></div>
+</div>
+
+<div class="section">
+<div style="display:flex; gap:15px; margin-bottom:20px;">
+<input type="text" placeholder="Rechercher une facture..." style="flex:1; padding:10px; border-radius:10px; border:1px solid #e5eaf2;">
+<select style="padding:10px; border-radius:10px; border:1px solid #e5eaf2;">
+<option>Tous les statuts</option>
+</select>
+</div>
+
+<div class="empty">
+Aucune facture enregistrée. Commencez par créer votre première facture.
+</div>
+</div>
+
+</div>
+</div>
+<script src="page-transition.js"></script>
+</body>
+</html>

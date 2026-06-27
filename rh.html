@@ -1,0 +1,158 @@
+﻿﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Ressources Humaines - A-Z CONTROL</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <ul>
+        <li><a href="index.html">Tableau de Bord</a></li>
+        <li><a href="crm.html">CRM</a></li>
+        <li><a href="rh.html" class="active">Ressources Humaines</a></li>
+        <li><a href="facturation.html">Facturation</a></li>
+        <li><a href="stocks.html">Stocks</a></li>
+        <li><a href="projets.html">Projets</a></li>
+        <li><a href="tresorerie.html">Trésorerie</a></li>
+        <li><a href="rapport.html">Rapport</a></li>
+        <li><a href="boutique.html">Ma Boutique en Ligne</a></li>
+        <li><a href="guide.html">Guide d'utilisation</a></li>
+        <li><a href="logs.html">Logs de connexion</a></li>
+        <li><a href="database.html">Base de données</a></li>
+    </ul>
+</div>
+
+<div class="main">
+<div class="header">
+    <div class="logo-area">
+        <img src="assets/logo.svg" alt="Logo A-Z CONTROL" class="brand-logo">
+        <div class="logo-text">
+            <h1>A-Z CONTROL</h1>
+            <p>Plateforme de Gestion Intégrée</p>
+        </div>
+    </div>
+</div>
+
+<div class="content">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+            <div class="page-title">Ressources Humaines</div>
+            <div class="subtitle">Gestion des employés et des absences</div>
+        </div>
+        <button class="btn" id="open-employee-modal">+ Nouvel Employé</button>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <div class="card-info">
+                <h3>Total Employés</h3>
+                <p id="employee-total-count">0</p>
+            </div>
+            <div class="icon-circle blue">👨‍💼</div>
+        </div>
+
+        <div class="card">
+            <div class="card-info">
+                <h3>En congés</h3>
+                <p id="employee-leave-count">0</p>
+            </div>
+            <div class="icon-circle orange">🏖️</div>
+        </div>
+
+        <div class="card">
+            <div class="card-info">
+                <h3>Heures totales</h3>
+                <p id="employee-hours-count">0</p>
+            </div>
+            <div class="icon-circle green">⏱️</div>
+        </div>
+
+        <div class="card">
+            <div class="card-info">
+                <h3>Nouveaux (mois)</h3>
+                <p id="employee-new-month-count">0</p>
+            </div>
+            <div class="icon-circle purple">🆕</div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div style="display:flex; gap:15px; margin-bottom:20px;">
+            <input id="search-employee" type="text" placeholder="Rechercher un employé..." style="flex:1; padding:10px; border-radius:10px; border:1px solid #e5eaf2;">
+            <select id="department-filter" style="padding:10px; border-radius:10px; border:1px solid #e5eaf2;">
+                <option>Tous les départements</option>
+                <option>Administration</option>
+                <option>Commercial</option>
+                <option>Finance</option>
+                <option>Marketing</option>
+                <option>RH</option>
+                <option>Technique</option>
+            </select>
+        </div>
+
+        <div class="empty" id="employees-empty">Aucun employé enregistré.</div>
+        <div id="employees-list" class="employees-list"></div>
+    </div>
+</div>
+</div>
+
+<div class="modal-overlay hidden" id="employee-modal">
+    <div class="client-modal">
+        <button class="modal-close" id="close-employee-modal" type="button">×</button>
+        <h2>Ajouter un employé</h2>
+        <p>Remplissez les informations de l'employé</p>
+
+        <form id="employee-form">
+            <div class="form-grid form-grid-single">
+                <div class="form-field form-full">
+                    <label for="employee-name">Nom complet</label>
+                    <input id="employee-name" name="fullName" type="text" placeholder="Prénom Nom" required>
+                </div>
+
+                <div class="form-field form-full">
+                    <label for="employee-job">Poste</label>
+                    <input id="employee-job" name="jobTitle" type="text" placeholder="Intitulé du poste" required>
+                </div>
+
+                <div class="form-field form-full">
+                    <label for="employee-department">Département</label>
+                    <select id="employee-department" name="department" required>
+                        <option value="" selected disabled>Sélectionner un département</option>
+                        <option value="Administration">Administration</option>
+                        <option value="Commercial">Commercial</option>
+                        <option value="Finance">Finance</option>
+                        <option value="Marketing">Marketing</option>
+                        <option value="RH">RH</option>
+                        <option value="Technique">Technique</option>
+                    </select>
+                </div>
+
+                <div class="form-field form-full">
+                    <label for="employee-contract">Type de contrat</label>
+                    <select id="employee-contract" name="contractType" required>
+                        <option value="" selected disabled>Sélectionner un type</option>
+                        <option value="CDI">CDI</option>
+                        <option value="CDD">CDD</option>
+                        <option value="Freelance">Freelance</option>
+                        <option value="Stage">Stage</option>
+                        <option value="Congé">Congé</option>
+                    </select>
+                </div>
+
+                <div class="form-field form-full">
+                    <label for="employee-entry-date">Date d'entrée</label>
+                    <input id="employee-entry-date" name="entryDate" type="date" required>
+                </div>
+            </div>
+
+            <button class="btn modal-submit" type="submit">Ajouter l'employé</button>
+        </form>
+    </div>
+</div>
+
+<script src="ajoutemploye.js"></script>
+<script src="page-transition.js"></script>
+</body>
+</html>

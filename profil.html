@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Mon Profil - A-Z CONTROL</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <ul>
+        <li><a href="index.html">Tableau de Bord</a></li>
+        <li><a href="crm.html">CRM</a></li>
+        <li><a href="rh.html">Ressources Humaines</a></li>
+        <li><a href="facturation.html">Facturation</a></li>
+        <li><a href="stocks.html">Stocks</a></li>
+        <li><a href="projets.html">Projets</a></li>
+        <li><a href="tresorerie.html">Trésorerie</a></li>
+        <li><a href="rapport.html">Rapport</a></li>
+        <li><a href="boutique.html">Ma Boutique en Ligne</a></li>
+        <li><a href="profil.html" class="active">Mon Profil</a></li>
+        <li><a href="logs.html">Logs de connexion</a></li>
+        <li><a href="database.html">Base de données</a></li>
+        <li><a href="guide.html">Guide d'utilisation</a></li>
+    </ul>
+</div>
+
+<div class="main">
+    <div class="header">
+        <div class="logo-area">
+            <img src="assets/logo.svg" alt="Logo" class="brand-logo">
+            <div class="logo-text"><h1>A-Z CONTROL</h1><p>Gestion de Profil</p></div>
+        </div>
+    </div>
+
+    <div class="content">
+        <div class="page-title">Mon Profil</div>
+        <div class="subtitle">Gérez vos informations personnelles et votre sécurité</div>
+
+        <div class="section" style="max-width: 600px; margin: 0 auto;">
+            <form id="profile-form">
+                <div style="text-align: center; margin-bottom: 30px;">
+                    <div id="profile-avatar-display" class="profile-avatar-preview"></div>
+                    <input type="file" id="avatar-input" accept="image/*" style="display: none;">
+                    <button type="button" class="btn-edit" onclick="document.getElementById('avatar-input').click()">Changer la photo</button>
+                </div>
+
+                <div class="form-grid form-grid-single">
+                    <div class="form-field">
+                        <label for="profile-name">Nom complet</label>
+                        <input type="text" id="profile-name" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="profile-email">Email (non modifiable)</label>
+                        <input type="email" id="profile-email" readonly style="background: #f1f5f9; color: #64748b; cursor: not-allowed;">
+                    </div>
+                    <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 10px 0;">
+                    <div class="form-field">
+                        <label for="profile-password">Nouveau mot de passe (laisser vide pour ne pas changer)</label>
+                        <input type="password" id="profile-password" placeholder="••••••••">
+                    </div>
+                </div>
+
+                <div id="profile-msg" style="margin-top: 15px; text-align: center; font-size: 14px; display: none;"></div>
+                <button type="submit" class="btn modal-submit" style="margin-top: 25px;">Enregistrer les modifications</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="profil.js"></script>
+<script src="page-transition.js"></script>
+</body>
+</html>

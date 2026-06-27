@@ -1,0 +1,140 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>A-Z CONTROL - Tableau de Bord</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <ul>
+        <li><a href="index.html" class="active">Tableau de Bord</a></li>
+        <li><a href="crm.html">CRM</a></li>
+        <li><a href="rh.html">Ressources Humaines</a></li>
+        <li><a href="facturation.html">Facturation</a></li>
+        <li><a href="stocks.html">Stocks</a></li>
+        <li><a href="projets.html">Projets</a></li>
+        <li><a href="tresorerie.html">Trésorerie</a></li>
+        <li><a href="rapport.html">Rapport</a></li>
+        <li><a href="boutique.html">Ma Boutique en Ligne</a></li>
+        <li><a href="profil.html">Mon Profil</a></li>
+        <li><a href="database.html">Base de données</a></li>
+        <li><a href="logs.html">Logs de connexion</a></li>
+        <li><a href="guide.html">Guide d'utilisation</a></li>
+    </ul>
+</div>
+
+<div class="main">
+
+<div class="header">
+    <div class="logo-area">
+        <img src="assets/logo.svg" alt="Logo A-Z CONTROL" class="brand-logo">
+        <div class="logo-text">
+            <h1>A-Z CONTROL</h1>
+            <p>Plateforme de Gestion Intégrée</p>
+        </div>
+    </div>
+    <div class="user-info" style="display: flex; align-items: center; gap: 15px;">
+        <a href="profil.html" style="text-decoration: none; display: flex; align-items: center; gap: 10px;">
+            <div id="header-avatar" class="user-avatar-header"></div>
+            <div style="display: flex; flex-direction: column;">
+                <span id="display-user-name" style="font-weight: 600; font-size: 14px; color: #0b2c5d; line-height: 1.2;"></span>
+                <span id="display-user-role" style="font-size: 11px; color: #64748b;"></span>
+            </div>
+        </a>
+        <button id="logout-btn" class="btn-delete" style="padding: 5px 12px; border: 1px solid #e2e8f0;">
+            Déconnexion
+        </button>
+    </div>
+</div>
+
+<div class="content">
+    <div class="subtitle" style="margin-bottom: 14px;">
+        A-Z CONTROL est une plateforme de gestion intégée qui centralise vos clients, employés, factures, stocks, projets et flux de trésorerie en temps réel.
+    </div>
+    <div class="page-title">Tableau de Bord</div>
+    <div class="subtitle">Vue d'ensemble de votre activité en temps réel</div>
+
+    <div class="cards">
+        <div class="card">
+            <div class="card-info">
+                <h3>Revenus du mois</h3>
+                <p id="dashboard-monthly-revenue">0 FCFA</p>
+            </div>
+            <div class="icon-circle green">💼</div>
+        </div>
+
+        <div class="card">
+            <div class="card-info">
+                <h3>Clients actifs</h3>
+                <p id="dashboard-active-clients">0</p>
+            </div>
+            <div class="icon-circle blue">👥</div>
+        </div>
+
+        <div class="card">
+            <div class="card-info">
+                <h3>Factures en attente</h3>
+                <p id="dashboard-pending-invoices">0</p>
+            </div>
+            <div class="icon-circle orange">📄</div>
+        </div>
+
+        <div class="card">
+            <div class="card-info">
+                <h3>Niveau de stock</h3>
+                <p id="dashboard-stock-level">0 %</p>
+            </div>
+            <div class="icon-circle purple">📦</div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>Analyse de l'évolution des données (6 derniers mois)</h3>
+        <div class="trend-chart" id="dashboard-trend-chart">
+            <div class="empty">Aucune donnée disponible</div>
+        </div>
+        <div class="trend-legend">
+            <span><i class="legend-dot legend-revenue"></i> Revenus</span>
+            <span><i class="legend-dot legend-expense"></i> Dépenses</span>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>Revenus vs Dépenses</h3>
+        <div class="summary-list" id="dashboard-revenue-expense">
+            <div class="empty">Aucune donnée disponible</div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>Distribution des Projets</h3>
+        <div class="summary-list" id="dashboard-project-distribution">
+            <div class="empty">Aucune donnée disponible</div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>Activité Récente</h3>
+        <div class="summary-list" id="dashboard-recent-activity">
+            <div class="empty">Aucune activité récente</div>
+        </div>
+    </div>
+
+</div>
+</div>
+
+<script src="sync-overview.js"></script>
+<script>
+const menuIcon = document.querySelector('.menu-icon');
+if (menuIcon) {
+    menuIcon.addEventListener('click', function() {
+        document.querySelector('.sidebar').classList.toggle('show');
+    });
+}
+</script>
+
+<script src="page-transition.js"></script>
+</body>
+</html>

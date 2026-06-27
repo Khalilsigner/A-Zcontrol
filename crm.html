@@ -1,0 +1,155 @@
+﻿﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>CRM - A-Z CONTROL</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <ul>
+        <li><a href="index.html">Tableau de Bord</a></li>
+        <li><a href="crm.html" class="active">CRM</a></li>
+        <li><a href="rh.html">Ressources Humaines</a></li>
+        <li><a href="facturation.html">Facturation</a></li>
+        <li><a href="stocks.html">Stocks</a></li>
+        <li><a href="projets.html">Projets</a></li>
+        <li><a href="tresorerie.html">Trésorerie</a></li>
+        <li><a href="rapport.html">Rapport</a></li>
+        <li><a href="boutique.html">Ma Boutique en Ligne</a></li>
+        <li><a href="guide.html">Guide d'utilisation</a></li>
+        <li><a href="logs.html">Logs de connexion</a></li>
+        <li><a href="database.html">Base de données</a></li>
+    </ul>
+</div>
+
+<div class="main">
+<div class="header">
+    <div class="logo-area">
+        <img src="assets/logo.svg" alt="Logo A-Z CONTROL" class="brand-logo">
+        <div class="logo-text">
+            <h1>A-Z CONTROL</h1>
+            <p>Plateforme de Gestion Intégrée</p>
+        </div>
+    </div>
+    <div class="user-info" style="display: flex; align-items: center; gap: 15px;">
+        <a href="profil.html" style="text-decoration: none; display: flex; align-items: center; gap: 10px;">
+            <div id="header-avatar" class="user-avatar-header"></div>
+            <div style="display: flex; flex-direction: column;">
+                <span id="display-user-name" style="font-weight: 600; font-size: 14px; color: #0b2c5d; line-height: 1.2;"></span>
+                <span id="display-user-role" style="font-size: 11px; color: #64748b;"></span>
+            </div>
+        </a>
+        <button id="logout-btn" class="btn-delete" style="padding: 5px 12px; border: 1px solid #e2e8f0;">
+            Déconnexion
+        </button>
+    </div>
+</div>
+
+<div class="content">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+            <div class="page-title">CRM</div>
+            <div class="subtitle">Gestion de la relation client</div>
+        </div>
+        <button class="btn" id="open-client-modal">+ Nouveau Client</button>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <div class="card-info">
+                <h3>Clients Actifs</h3>
+                <p id="active-count">0</p>
+            </div>
+            <div class="icon-circle green">🤝</div>
+        </div>
+
+        <div class="card">
+            <div class="card-info">
+                <h3>Prospects</h3>
+                <p id="prospect-count">0</p>
+            </div>
+            <div class="icon-circle blue">🎯</div>
+        </div>
+
+        <div class="card">
+            <div class="card-info">
+                <h3>Clients Inactifs</h3>
+                <p id="inactive-count">0</p>
+            </div>
+            <div class="icon-circle purple">🗂️</div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div style="display:flex; gap:15px; margin-bottom:20px;">
+            <input id="search-client" type="text" placeholder="Rechercher un client..." style="flex:1; padding:10px; border-radius:10px; border:1px solid #e5eaf2;">
+            <select id="status-filter" style="padding:10px; border-radius:10px; border:1px solid #e5eaf2;">
+                <option>Tous les statuts</option>
+                <option>Prospect</option>
+                <option>Actif</option>
+                <option>Inactif</option>
+            </select>
+        </div>
+
+        <div class="empty" id="clients-empty">
+            Aucun client enregistré. Commencez par ajouter votre premier client.
+        </div>
+        <div id="clients-list" class="clients-list"></div>
+    </div>
+</div>
+</div>
+
+<div class="modal-overlay hidden" id="client-modal">
+    <div class="client-modal">
+        <button class="modal-close" id="close-client-modal" type="button">×</button>
+        <h2>Ajouter un nouveau client</h2>
+        <p>Remplissez les informations du client</p>
+
+        <form id="client-form">
+            <div class="form-grid">
+                <div class="form-field">
+                    <label for="company-name">Nom de l'entreprise</label>
+                    <input id="company-name" name="company" type="text" placeholder="Ex: SARL Dupont" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="contact-name">Contact principal</label>
+                    <input id="contact-name" name="contact" type="text" placeholder="Ex: Jean Dupont" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="client-email">Email</label>
+                    <input id="client-email" name="email" type="email" placeholder="contact@exemple.fr" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="client-phone">Téléphone</label>
+                    <input id="client-phone" name="phone" type="text" placeholder="01 23 45 67 89" required>
+                </div>
+
+                <div class="form-field form-full">
+                    <label for="client-location">Localisation</label>
+                    <input id="client-location" name="location" type="text" placeholder="Ex: Paris, France" required>
+                </div>
+
+                <div class="form-field form-full">
+                    <label for="client-status">Statut</label>
+                    <select id="client-status" name="status" required>
+                        <option value="Prospect">Prospect</option>
+                        <option value="Actif">Actif</option>
+                        <option value="Inactif">Inactif</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="btn modal-submit" type="submit">Ajouter le client</button>
+        </form>
+    </div>
+</div>
+
+<script src="ajoutclient.js"></script>
+<script src="page-transition.js"></script>
+</body>
+</html>

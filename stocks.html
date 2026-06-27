@@ -1,0 +1,179 @@
+﻿﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Stocks - A-Z CONTROL</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <ul>
+        <li><a href="index.html">Tableau de Bord</a></li>
+        <li><a href="crm.html">CRM</a></li>
+        <li><a href="rh.html">Ressources Humaines</a></li>
+        <li><a href="facturation.html">Facturation</a></li>
+        <li><a href="stocks.html" class="active">Stocks</a></li>
+        <li><a href="projets.html">Projets</a></li>
+        <li><a href="tresorerie.html">Trésorerie</a></li>
+        <li><a href="rapport.html">Rapport</a></li>
+        <li><a href="boutique.html">Ma Boutique en Ligne</a></li>
+        <li><a href="guide.html">Guide d'utilisation</a></li>
+        <li><a href="logs.html">Logs de connexion</a></li>
+        <li><a href="database.html">Base de données</a></li>
+    </ul>
+</div>
+
+<div class="main">
+<div class="header">
+    <div class="logo-area">
+        <img src="assets/logo.svg" alt="Logo A-Z CONTROL" class="brand-logo">
+        <div class="logo-text">
+            <h1>A-Z CONTROL</h1>
+            <p>Plateforme de Gestion Intégrée</p>
+        </div>
+    </div>
+</div>
+
+<div class="content">
+<div style="display:flex; justify-content:space-between; align-items:center;">
+<div>
+<div class="page-title">Gestion des Stocks</div>
+<div class="subtitle">Suivi en temps réel de votre inventaire</div>
+</div>
+<div style="display:flex; gap:10px;">
+<button class="btn" id="open-movement-modal">Mouvement</button>
+<button class="btn" id="open-product-modal">+ Nouveau Produit</button>
+</div>
+</div>
+
+<div class="cards">
+<div class="card"><div class="card-info"><h3>Total produits</h3><p id="products-total-count">0</p></div><div class="icon-circle blue">📦</div></div>
+<div class="card"><div class="card-info"><h3>Valeur du stock</h3><p id="stock-value-total">0 FCFA</p></div><div class="icon-circle green">💰</div></div>
+<div class="card"><div class="card-info"><h3>Stock faible</h3><p id="low-stock-count">0</p></div><div class="icon-circle orange">⚠</div></div>
+<div class="card"><div class="card-info"><h3>Mouvements (mois)</h3><p id="monthly-movements-count">0</p></div><div class="icon-circle purple">🔄</div></div>
+</div>
+
+<div class="section">
+<div style="display:flex; gap:15px; margin-bottom:20px;">
+<input id="search-product" type="text" placeholder="Rechercher un produit..." style="flex:1; padding:10px; border-radius:10px; border:1px solid #e5eaf2;">
+<select id="category-filter" style="padding:10px; border-radius:10px; border:1px solid #e5eaf2;">
+<option>Toutes les catégories</option>
+<option>Informatique</option>
+<option>Mobilier</option>
+<option>Fournitures</option>
+<option>Réseau</option>
+<option>Autre</option>
+</select>
+</div>
+
+<div class="empty" id="products-empty">
+Aucun produit en stock. Commencez par ajouter votre premier produit.
+</div>
+<div id="products-list" class="products-list"></div>
+</div>
+
+</div>
+</div>
+
+<div class="modal-overlay hidden" id="product-modal">
+    <div class="client-modal">
+        <button class="modal-close" id="close-product-modal" type="button">×</button>
+        <h2>Ajouter un produit</h2>
+        <p>Créer une nouvelle référence dans le stock</p>
+
+        <form id="product-form">
+            <div class="form-grid">
+                <div class="form-field form-full">
+                    <label for="product-name">Nom du produit</label>
+                    <input id="product-name" name="name" type="text" placeholder="Ex: Ordinateur portable" required>
+                </div>
+
+                <div class="form-field form-full">
+                    <label for="product-sku">Référence (SKU)</label>
+                    <input id="product-sku" name="sku" type="text" placeholder="Ex: ORD-HP-001" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="product-category">Catégorie</label>
+                    <select id="product-category" name="category" required>
+                        <option value="" selected disabled>Sélectionner une catégorie</option>
+                        <option value="Informatique">Informatique</option>
+                        <option value="Mobilier">Mobilier</option>
+                        <option value="Fournitures">Fournitures</option>
+                        <option value="Réseau">Réseau</option>
+                        <option value="Autre">Autre</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="product-location">Localisation</label>
+                    <select id="product-location" name="location" required>
+                        <option value="" selected disabled>Sélectionner un emplacement</option>
+                        <option value="Entrepôt A">Entrepôt A</option>
+                        <option value="Entrepôt B">Entrepôt B</option>
+                        <option value="Magasin">Magasin</option>
+                        <option value="Bureau">Bureau</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="product-quantity">Quantité</label>
+                    <input id="product-quantity" name="quantity" type="number" min="0" value="0" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="product-min-stock">Stock min.</label>
+                    <input id="product-min-stock" name="minStock" type="number" min="0" value="0" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="product-price">Prix (FCFA)</label>
+                    <input id="product-price" name="price" type="number" min="0" step="0.01" value="0" required>
+                </div>
+            </div>
+
+            <button class="btn modal-submit" type="submit">Ajouter le produit</button>
+        </form>
+    </div>
+</div>
+
+<div class="modal-overlay hidden" id="movement-modal">
+    <div class="client-modal">
+        <button class="modal-close" id="close-movement-modal" type="button">×</button>
+        <h2>Enregistrer un mouvement</h2>
+        <p>Entrée ou sortie de stock</p>
+
+        <form id="movement-form">
+            <div class="form-grid form-grid-single">
+                <div class="form-field form-full">
+                    <label for="movement-product">Produit</label>
+                    <select id="movement-product" name="productId" required>
+                        <option value="" selected disabled>Sélectionner un produit</option>
+                    </select>
+                </div>
+
+                <div class="form-field form-full">
+                    <label for="movement-type">Type de mouvement</label>
+                    <select id="movement-type" name="type" required>
+                        <option value="" selected disabled>Sélectionner un type</option>
+                        <option value="entree">Entrée</option>
+                        <option value="sortie">Sortie</option>
+                    </select>
+                </div>
+
+                <div class="form-field form-full">
+                    <label for="movement-quantity">Quantité</label>
+                    <input id="movement-quantity" name="quantity" type="number" min="1" value="1" required>
+                </div>
+            </div>
+
+            <button class="btn modal-submit" type="submit">Valider le mouvement</button>
+        </form>
+    </div>
+</div>
+
+<script src="ajoutproduit.js"></script>
+<script src="page-transition.js"></script>
+</body>
+</html>

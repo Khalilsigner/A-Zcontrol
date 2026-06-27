@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Stocks - A-Z CONTROL</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <ul>
+        <li><a href="index.html">Tableau de Bord</a></li>
+        <li><a href="crm.html">CRM</a></li>
+        <li><a href="rh.html">Ressources Humaines</a></li>
+        <li><a href="facturation.html">Facturation</a></li>
+        <li><a href="stocks.html" class="active">Stocks</a></li>
+        <li><a href="projets.html">Projets</a></li>
+        <li><a href="tresorerie.html">Trésorerie</a></li>
+    </ul>
+</div>
+
+<div class="main">
+<div class="header">
+    <div class="logo-area">
+        <div class="logo-box"></div>
+        <div class="logo-text">
+            <h1>A-Z CONTROL</h1>
+            <p>Plateforme de Gestion Intégrée</p>
+        </div>
+    </div>
+    <div class="menu-icon">☰</div>
+</div>
+
+<div class="content">
+<div style="display:flex; justify-content:space-between; align-items:center;">
+<div>
+<div class="page-title">Gestion des Stocks</div>
+<div class="subtitle">Suivi en temps réel de votre inventaire</div>
+</div>
+<div style="display:flex; gap:10px;">
+<button class="btn">Mouvement</button>
+<button class="btn">+ Nouveau Produit</button>
+</div>
+</div>
+
+<div class="cards">
+<div class="card"><div class="card-info"><h3>Total produits</h3><p>0</p></div><div class="icon-circle blue">📦</div></div>
+<div class="card"><div class="card-info"><h3>Valeur du stock</h3><p>0 €</p></div><div class="icon-circle green">💰</div></div>
+<div class="card"><div class="card-info"><h3>Stock faible</h3><p>0</p></div><div class="icon-circle orange">⚠</div></div>
+<div class="card"><div class="card-info"><h3>Mouvements (mois)</h3><p>0</p></div><div class="icon-circle purple">🔄</div></div>
+</div>
+
+<div class="section">
+<div style="display:flex; gap:15px; margin-bottom:20px;">
+<input type="text" placeholder="Rechercher un produit..." style="flex:1; padding:10px; border-radius:10px; border:1px solid #e5eaf2;">
+<select style="padding:10px; border-radius:10px; border:1px solid #e5eaf2;">
+<option>Toutes les catégories</option>
+</select>
+</div>
+
+<div class="empty">
+Aucun produit en stock. Commencez par ajouter votre premier produit.
+</div>
+</div>
+
+</div>
+</div>
+</body>
+</html>

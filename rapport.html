@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Rapport - A-Z CONTROL</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <ul>
+        <li><a href="index.html">Tableau de Bord</a></li>
+        <li><a href="crm.html">CRM</a></li>
+        <li><a href="rh.html">Ressources Humaines</a></li>
+        <li><a href="facturation.html">Facturation</a></li>
+        <li><a href="stocks.html">Stocks</a></li>
+        <li><a href="projets.html">Projets</a></li>
+        <li><a href="tresorerie.html">Tresorerie</a></li>
+        <li><a href="rapport.html" class="active">Rapport</a></li>
+        <li><a href="boutique.html">Ma Boutique en Ligne</a></li>
+        <li><a href="database.html">Base de données</a></li>
+        <li><a href="logs.html">Logs de connexion</a></li>
+        <li><a href="guide.html">Guide d'utilisation</a></li>
+    </ul>
+</div>
+
+<div class="main">
+<div class="header">
+    <div class="logo-area">
+        <img src="assets/logo.svg" alt="Logo A-Z CONTROL" class="brand-logo">
+        <div class="logo-text">
+            <h1>A-Z CONTROL</h1>
+            <p>Plateforme de Gestion Integree</p>
+        </div>
+    </div>
+</div>
+
+<div class="content">
+    <div class="page-title">Rapport</div>
+    <div class="subtitle">Analyse graphique et export PDF detaille</div>
+
+    <div class="section">
+        <h3>Evolution des donnees</h3>
+        <div class="report-controls">
+            <div class="form-field">
+                <label for="trend-metric">Donnee</label>
+                <select id="trend-metric">
+                    <option value="revenue">Revenus</option>
+                    <option value="expense">Depenses</option>
+                    <option value="net">Resultat net</option>
+                    <option value="active_clients">Clients actifs</option>
+                    <option value="employees">Employes</option>
+                    <option value="invoices">Factures emises</option>
+                    <option value="paid_invoices">Factures payees</option>
+                    <option value="active_projects">Projets actifs</option>
+                    <option value="stock_movements">Mouvements de stock</option>
+                </select>
+            </div>
+            <div class="form-field">
+                <label for="trend-granularity">Periode</label>
+                <select id="trend-granularity">
+                    <option value="day">Par jour</option>
+                    <option value="week">Par semaine</option>
+                    <option value="month">Par mois</option>
+                </select>
+            </div>
+            <div class="form-field">
+                <label for="report-month">Mois d'analyse</label>
+                <input type="month" id="report-month">
+            </div>
+        </div>
+
+        <div class="trend-chart" id="report-trend-chart">
+            <div class="empty">Aucune donnee disponible</div>
+        </div>
+        <div class="trend-legend">
+            <span><i class="legend-dot legend-revenue" id="trend-legend-dot"></i> <span id="trend-legend-label">Revenus</span></span>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>Rapport detaille du mois</h3>
+        <div class="report-actions">
+            <button class="btn" id="download-month-report">Telecharger en PDF</button>
+        </div>
+        <div class="summary-list" id="report-month-summary">
+            <div class="empty">Aucune donnee disponible</div>
+        </div>
+        <div class="report-table-wrap">
+            <table class="report-table">
+                <thead>
+                    <tr>
+                        <th>Periode</th>
+                        <th>Revenus</th>
+                        <th>Depenses</th>
+                        <th>Net</th>
+                    </tr>
+                </thead>
+                <tbody id="report-month-details">
+                    <tr>
+                        <td colspan="4" class="empty">Aucune donnee disponible</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</div>
+
+<script src="rapport.js"></script>
+<script src="page-transition.js"></script>
+</body>
+</html>

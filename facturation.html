@@ -1,0 +1,124 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Facturation - A-Z CONTROL</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <ul>
+        <li><a href="index.html">Tableau de Bord</a></li>
+        <li><a href="crm.html">CRM</a></li>
+        <li><a href="rh.html">Ressources Humaines</a></li>
+        <li><a href="facturation.html" class="active">Facturation</a></li>
+        <li><a href="stocks.html">Stocks</a></li>
+        <li><a href="projets.html">Projets</a></li>
+        <li><a href="tresorerie.html">Trésorerie</a></li>
+        <li><a href="rapport.html">Rapport</a></li>
+        <li><a href="boutique.html">Ma Boutique en Ligne</a></li>
+        <li><a href="guide.html">Guide d'utilisation</a></li>
+        <li><a href="logs.html">Logs de connexion</a></li>
+        <li><a href="database.html">Base de données</a></li>
+    </ul>
+</div>
+
+<div class="main">
+<div class="header">
+    <div class="logo-area">
+        <img src="assets/logo.svg" alt="Logo A-Z CONTROL" class="brand-logo">
+        <div class="logo-text">
+            <h1>A-Z CONTROL</h1>
+            <p>Plateforme de Gestion Intégrée</p>
+        </div>
+    </div>
+</div>
+
+<div class="content">
+<div style="display:flex; justify-content:space-between; align-items:center;">
+<div>
+<div class="page-title">Facturation</div>
+<div class="subtitle">Gestion et suivi des factures</div>
+</div>
+<button class="btn" id="open-invoice-modal">+ Nouvelle Facture</button>
+</div>
+
+<div class="cards">
+<div class="card"><div class="card-info"><h3>Payées</h3><p id="paid-total">0 FCFA</p></div><div class="icon-circle green">✔</div></div>
+<div class="card"><div class="card-info"><h3>En attente</h3><p id="pending-total">0 FCFA</p></div><div class="icon-circle orange">⏳</div></div>
+<div class="card"><div class="card-info"><h3>En retard</h3><p id="overdue-total">0 FCFA</p></div><div class="icon-circle red">⚠</div></div>
+<div class="card"><div class="card-info"><h3>Total factures</h3><p id="invoice-count">0</p></div><div class="icon-circle blue">📄</div></div>
+</div>
+
+<div class="section">
+<div style="display:flex; gap:15px; margin-bottom:20px;">
+<input id="search-invoice" type="text" placeholder="Rechercher une facture..." style="flex:1; padding:10px; border-radius:10px; border:1px solid #e5eaf2;">
+<select id="invoice-status-filter" style="padding:10px; border-radius:10px; border:1px solid #e5eaf2;">
+<option>Tous les statuts</option>
+<option>Payée</option>
+<option>En attente</option>
+<option>En retard</option>
+</select>
+</div>
+
+<div class="empty" id="invoices-empty">
+Aucune facture enregistrée. Commencez par créer votre première facture.
+</div>
+<div id="invoices-list" class="invoices-list"></div>
+</div>
+
+</div>
+</div>
+
+<div class="modal-overlay hidden" id="invoice-modal">
+    <div class="client-modal">
+        <button class="modal-close" id="close-invoice-modal" type="button">×</button>
+        <h2>Créer une nouvelle facture</h2>
+        <p>Remplissez les informations de la facture</p>
+
+        <form id="invoice-form">
+            <div class="form-grid">
+                <div class="form-field">
+                    <label for="invoice-client">Client</label>
+                    <input id="invoice-client" name="client" type="text" placeholder="Nom du client" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="invoice-date">Date de facture</label>
+                    <input id="invoice-date" name="invoiceDate" type="date" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="invoice-due-date">Date d'échéance</label>
+                    <input id="invoice-due-date" name="dueDate" type="date" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="invoice-number">Numéro de facture</label>
+                    <input id="invoice-number" name="invoiceNumber" type="text" placeholder="FA-2026-XXX" required>
+                </div>
+
+                <div class="form-field form-full">
+                    <label for="invoice-amount">Montant (FCFA)</label>
+                    <input id="invoice-amount" name="amount" type="number" min="0" step="0.01" value="0" required>
+                </div>
+
+                <div class="form-field form-full">
+                    <label for="invoice-status">Statut</label>
+                    <select id="invoice-status" name="status" required>
+                        <option value="En attente">En attente</option>
+                        <option value="Payée">Payée</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="btn modal-submit" type="submit">Générer la facture</button>
+        </form>
+    </div>
+</div>
+
+<script src="ajoutfacture.js"></script>
+<script src="page-transition.js"></script>
+</body>
+</html>

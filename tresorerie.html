@@ -1,0 +1,83 @@
+﻿﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Tr�sorerie - A-Z CONTROL</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <ul>
+        <li><a href="index.html">Tableau de Bord</a></li>
+        <li><a href="crm.html">CRM</a></li>
+        <li><a href="rh.html">Ressources Humaines</a></li>
+        <li><a href="facturation.html">Facturation</a></li>
+        <li><a href="stocks.html">Stocks</a></li>
+        <li><a href="projets.html">Projets</a></li>
+        <li><a href="tresorerie.html" class="active">Trésorerie</a></li>
+        <li><a href="rapport.html">Rapport</a></li>
+        <li><a href="boutique.html">Ma Boutique en Ligne</a></li>
+        <li><a href="guide.html">Guide d'utilisation</a></li>
+        <li><a href="logs.html">Logs de connexion</a></li>
+        <li><a href="database.html">Base de données</a></li>
+    </ul>
+</div>
+
+<div class="main">
+<div class="header">
+    <div class="logo-area">
+        <img src="assets/logo.svg" alt="Logo A-Z CONTROL" class="brand-logo">
+        <div class="logo-text">
+            <h1>A-Z CONTROL</h1>
+            <p>Plateforme de Gestion Intégrée</p>
+        </div>
+    </div>
+</div>
+
+<div class="content">
+<div class="page-title">Trésorerie</div>
+<div class="subtitle">Vue d'ensemble de vos flux financiers</div>
+
+<div class="cards">
+<div class="card"><div class="card-info"><h3>Solde total</h3><p id="cash-total-balance">0 FCFA</p></div><div class="icon-circle blue">💳</div></div>
+<div class="card"><div class="card-info"><h3>Entrées (mois)</h3><p id="cash-monthly-in">0 FCFA</p></div><div class="icon-circle green">⬆</div></div>
+<div class="card"><div class="card-info"><h3>Sorties (mois)</h3><p id="cash-monthly-out">0 FCFA</p></div><div class="icon-circle orange">⬇</div></div>
+<div class="card"><div class="card-info"><h3>Solde net</h3><p id="cash-monthly-net">0 FCFA</p></div><div class="icon-circle purple">📊</div></div>
+</div>
+
+<div class="section">
+<h3>Flux de trésorerie</h3>
+<div class="summary-list" id="cash-flow-summary">
+    <div class="empty">Aucune donnée disponible</div>
+</div>
+</div>
+
+<div class="section">
+<h3>Dépenses par catégorie</h3>
+<div class="summary-list" id="cash-expense-categories">
+    <div class="empty">Aucune donnée disponible</div>
+</div>
+</div>
+
+<div class="section">
+<h3>Comptes bancaires</h3>
+<div class="summary-list" id="cash-bank-accounts">
+    <div class="empty">Aucun compte bancaire configuré</div>
+</div>
+</div>
+
+<div class="section">
+<h3>Transactions récentes</h3>
+<div class="summary-list" id="cash-recent-transactions">
+    <div class="empty">Aucune transaction enregistrée</div>
+</div>
+</div>
+
+</div>
+</div>
+
+<script src="sync-overview.js"></script>
+<script src="page-transition.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Logs de connexion - A-Z CONTROL</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <ul>
+        <li><a href="index.html">Tableau de Bord</a></li>
+        <li><a href="crm.html">CRM</a></li>
+        <li><a href="rh.html">Ressources Humaines</a></li>
+        <li><a href="facturation.html">Facturation</a></li>
+        <li><a href="stocks.html">Stocks</a></li>
+        <li><a href="projets.html">Projets</a></li>
+        <li><a href="tresorerie.html">Trésorerie</a></li>
+        <li><a href="rapport.html">Rapport</a></li>
+        <li><a href="boutique.html">Ma Boutique en Ligne</a></li>
+        <li><a href="profil.html">Mon Profil</a></li>
+        <li><a href="database.html">Base de données</a></li>
+        <li><a href="logs.html" class="active">Logs de connexion</a></li>
+        <li><a href="guide.html">Guide d'utilisation</a></li>
+    </ul>
+</div>
+
+<div class="main">
+    <div class="header">
+        <div class="logo-area">
+            <img src="assets/logo.svg" alt="Logo A-Z CONTROL" class="brand-logo">
+            <div class="logo-text">
+                <h1>A-Z CONTROL</h1>
+                <p>Plateforme de Gestion Intégrée</p>
+            </div>
+        </div>
+        <div class="user-info" style="display: flex; align-items: center; gap: 15px;">
+            <a href="profil.html" style="text-decoration: none; display: flex; align-items: center; gap: 10px;">
+                <div id="header-avatar" class="user-avatar-header"></div>
+                <div style="display: flex; flex-direction: column;">
+                    <span id="display-user-name" style="font-weight: 600; font-size: 14px; color: #0b2c5d; line-height: 1.2;"></span>
+                    <span id="display-user-role" style="font-size: 11px; color: #64748b;"></span>
+                </div>
+            </a>
+            <button id="logout-btn" class="btn-delete" style="padding: 5px 12px; border: 1px solid #e2e8f0;">
+                Déconnexion
+            </button>
+        </div>
+    </div>
+
+    <div class="content">
+        <div class="page-title">Logs de connexion</div>
+        <div class="subtitle">Historique des connexions des utilisateurs à la plateforme.</div>
+
+        <div class="section">
+            <div class="report-table-wrap">
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th>Nom d'utilisateur</th>
+                            <th>Email</th>
+                            <th>Date et Heure de connexion</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logs-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="logs.js"></script>
+<script src="page-transition.js"></script>
+</body>
+</html>
